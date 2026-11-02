@@ -1,84 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp"
-    android:background="#FFFFFF">
+    android:padding="24dp">
 
-    <!-- logotipo o icono superior -->
+    <!-- logo principal del almacén -->
     <ImageView
         android:id="@+id/imgLogo"
-        android:layout_width="140dp"
-        android:layout_height="140dp"
-        android:contentDescription="logo StoryInventory"
-        android:src="@android:drawable/ic_menu_gallery"
-        app:layout_constraintBottom_toTopOf="@id/tvTitulo"
+        android:layout_width="188dp"
+        android:layout_height="234dp"
+        android:layout_marginBottom="8dp"
+        android:contentDescription="logo de storyinventory"
+        android:src="@drawable/logo_storyinventory"
+        app:layout_constraintBottom_toTopOf="@+id/tvTitulo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed" />
 
-    <!-- titulo de la app -->
+    <!-- titulo de la aplicacion -->
     <TextView
         android:id="@+id/tvTitulo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginBottom="24dp"
         android:text="StoreInventory"
-        android:textColor="#1E3A8A"
-        android:textSize="26sp"
+        android:textColor="@android:color/black"
+        android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@id/etUsuario"
+        app:layout_constraintBottom_toTopOf="@+id/etUsuario"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imgLogo" />
+        app:layout_constraintTop_toBottomOf="@+id/imgLogo" />
 
-    <!-- campo de usuario -->
+    <!-- campo para el usuario -->
     <EditText
         android:id="@+id/etUsuario"
         android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:layout_marginTop="24dp"
-        android:hint="Usuario"
-        android:inputType="textPersonName"
-        android:paddingHorizontal="16dp"
+        android:layout_height="48dp"
+        android:layout_marginBottom="12dp"
         android:background="@drawable/bg_caja_texto"
-        app:layout_constraintBottom_toTopOf="@id/etContrasena"
+        android:hint="Usuario"
+        android:inputType="text"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/etContrasena"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitulo" />
+        app:layout_constraintTop_toBottomOf="@+id/tvTitulo" />
 
-    <!-- campo de contraseña -->
+    <!-- campo para la contrasena -->
     <EditText
         android:id="@+id/etContrasena"
         android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:layout_marginTop="12dp"
+        android:layout_height="48dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_caja_texto"
         android:hint="Contraseña"
         android:inputType="textPassword"
-        android:paddingHorizontal="16dp"
-        android:background="@drawable/bg_caja_texto"
-        app:layout_constraintBottom_toTopOf="@id/btnIniciarSesion"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/btnIniciarSesion"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etUsuario" />
+        app:layout_constraintTop_toBottomOf="@+id/etUsuario" />
 
-    <!-- boton de iniciar sesion -->
+    <!-- boton de inicio de sesion -->
     <Button
         android:id="@+id/btnIniciarSesion"
         android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginTop="24dp"
-        android:text="Iniciar Sesión"
-        android:textAllCaps="false"
-        android:textSize="16sp"
-        android:backgroundTint="@null"
+        android:layout_height="50dp"
         android:background="@drawable/bg_boton_login"
+        android:text="Iniciar Sesión"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etContrasena" />
+        app:layout_constraintTop_toBottomOf="@+id/etContrasena" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
