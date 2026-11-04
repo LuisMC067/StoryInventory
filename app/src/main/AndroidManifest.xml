@@ -26,6 +26,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".vista.InicioActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
         <!-- mantenemos MainActivity registrada por si se usa mas adelante -->
         <activity
             android:name=".MainActivity"
