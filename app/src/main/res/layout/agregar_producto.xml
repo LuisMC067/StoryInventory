@@ -218,7 +218,7 @@
                 android:paddingTop="0dp"
                 android:text="Guardar"
                 android:textColor="#FFFFFF"
-                android:textSize="11sp" />
+                android:textSize="0sp" />
 
             <!-- Botón Cancelar -->
             <Button
