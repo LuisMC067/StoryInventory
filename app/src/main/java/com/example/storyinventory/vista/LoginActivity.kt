@@ -40,8 +40,10 @@ class LoginActivity : AppCompatActivity() {
                 if (loginController.autenticar(usuarioInput)) {
                     Toast.makeText(this, "¡Bienvenido a StoryInventory!", Toast.LENGTH_SHORT).show()
 
-                    // Redirección segura a InicioActivity
-                    val intent = Intent(this, InicioActivity::class.java)
+
+                    // Redirección directa a InventarioActivity
+
+                    val intent = Intent(this, InventarioActivity::class.java)
                     startActivity(intent)
                     finish()
                 } else {
