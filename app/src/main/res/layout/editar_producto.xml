@@ -224,7 +224,7 @@
                     android:id="@+id/btnEditar"
                     android:layout_width="72dp"
                     android:layout_height="64dp"
-                    android:background="@drawable/bg_btn_editar"
+                    android:background="@drawable/bg_btn_edita"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
