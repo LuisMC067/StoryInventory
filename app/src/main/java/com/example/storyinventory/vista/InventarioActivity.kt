@@ -13,40 +13,26 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.PopupMenu
 import com.example.storyinventory.R
+import com.example.storyinventory.database.InventarioDatabaseHelper
 
 class InventarioActivity : AppCompatActivity() {
-
-    data class ItemPrueba(
-        val categoria: String,
-        val nombre: String,
-        val precio: String,
-        val stock: String,
-        val color: String,
-        val talla: String,
-        val descripcion: String
-    )
 
     private lateinit var contenedorSelector: LinearLayout
     private lateinit var ivCategoria: ImageView
     private lateinit var tvCategoria: TextView
     private lateinit var tablaInventario: TableLayout
 
-    private val categorias = listOf("Camisas", "Pantalones", "Tenis", "Gorras")
+    // declaramos la instancia de nuestra base de datos sqlite
+    private lateinit var dbHelper: InventarioDatabaseHelper
 
-    private val listaProductosPrueba = listOf(
-        ItemPrueba("Camisas", "Polo", "$230", "50", "Negro", "Grande", "Camisa con cuello"),
-        ItemPrueba("Camisas", "Casual Manga Larga", "$320", "15", "Blanco", "Mediana", "Algodón ligero"),
-        ItemPrueba("Pantalones", "Mezclilla Slim", "$450", "30", "Azul", "32", "Corte recto"),
-        ItemPrueba("Pantalones", "Cargo Gabardina", "$490", "18", "Caqui", "34", "Bolsillos laterales"),
-        ItemPrueba("Tenis", "Deportivo Urbano", "$850", "12", "Blanco", "27", "Suela antiderrapante"),
-        ItemPrueba("Tenis", "Running Pro", "$1,100", "8", "Negro/Rojo", "26.5", "Amortiguación aire"),
-        ItemPrueba("Gorras", "Plana Bordada", "$180", "40", "Negro", "Unitalla", "Broche ajustable"),
-        ItemPrueba("Gorras", "Trucker Malla", "$150", "25", "Azul Marino", "Unitalla", "Visera curva")
-    )
+    private val categorias = listOf("Camisas", "Pantalones", "Tenis", "Gorras")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.inventario)
+
+        // inicializamos el helper de la base de datos
+        dbHelper = InventarioDatabaseHelper(this)
 
         contenedorSelector = findViewById(R.id.contenedorSelector)
         ivCategoria = findViewById(R.id.ivCategoriaSeleccionada)
@@ -55,52 +41,96 @@ class InventarioActivity : AppCompatActivity() {
         val ivFlecha = findViewById<ImageView>(R.id.ivFlechaSelector)
         val btnHome = findViewById<ImageView>(R.id.btnHome)
 
+        // boton para regresar a la pantalla de inicio
         btnHome.setOnClickListener {
             startActivity(Intent(this, InicioActivity::class.java))
             finish()
         }
 
-        // Llena la tabla inicial con Camisas al abrir la pantalla
-        actualizarTabla("Camisas")
-
-        // Despliega el menú debajo del selector
+        // configuramos el menu desplegable con icono de tamano controlado y texto alineado
         val abrirMenuCategorias = View.OnClickListener {
-            val popup = PopupMenu(this, contenedorSelector)
-            categorias.forEachIndexed { index, nombreCategoria ->
-                popup.menu.add(0, index, index, nombreCategoria)
+            val items = arrayOf("Camisas", "Pantalones", "Tenis", "Gorras")
+            val iconos = intArrayOf(
+                R.drawable.ic_camisa,
+                R.drawable.ic_pantalon,
+                R.drawable.ic_tenis,
+                R.drawable.ic_gorra
+            )
+
+            // creamos un adaptador personalizado armando una fila con imagen y texto
+            val adapter = object : android.widget.ArrayAdapter<String>(this, 0, items) {
+                override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                    // creamos un contenedor horizontal para alinear el icono y el nombre
+                    val filaMenu = LinearLayout(context).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        gravity = Gravity.CENTER_VERTICAL
+                        setPadding(dpToPx(16), dpToPx(12), dpToPx(16), dpToPx(12))
+                    }
+
+                    // creamos la imagen con un tamano fijo de 24dp para evitar que se desborde
+                    val iconoView = ImageView(context).apply {
+                        layoutParams = LinearLayout.LayoutParams(dpToPx(24), dpToPx(24)).apply {
+                            marginEnd = dpToPx(14)
+                        }
+                        scaleType = ImageView.ScaleType.FIT_CENTER
+                        setImageResource(iconos[position])
+                    }
+
+                    // creamos el texto con el nombre de la categoria
+                    val textoView = TextView(context).apply {
+                        text = items[position]
+                        textSize = 16f
+                        setTextColor(Color.parseColor("#0F172A"))
+                    }
+
+                    // agregamos el icono y el texto dentro de la fila del menu
+                    filaMenu.addView(iconoView)
+                    filaMenu.addView(textoView)
+                    return filaMenu
+                }
             }
 
-            popup.setOnMenuItemClickListener { item ->
-                val categoriaElegida = categorias[item.itemId]
+            // configuramos la ventana desplegable ajustada al ancho del selector
+            val listPopupWindow = android.widget.ListPopupWindow(this)
+            listPopupWindow.setAdapter(adapter)
+            listPopupWindow.anchorView = contenedorSelector
+            listPopupWindow.width = contenedorSelector.width
+            listPopupWindow.isModal = true
+
+            // accion al elegir una categoria de la lista
+            listPopupWindow.setOnItemClickListener { _, _, position, _ ->
+                val categoriaElegida = items[position]
                 tvCategoria.text = categoriaElegida
 
-                when (categoriaElegida) {
-                    "Camisas" -> ivCategoria.setImageResource(R.drawable.ic_camisa)
-                    "Pantalones" -> ivCategoria.setImageResource(R.drawable.ic_pantalon)
-                    "Tenis" -> ivCategoria.setImageResource(R.drawable.ic_tenis)
-                    "Gorras" -> ivCategoria.setImageResource(R.drawable.ic_gorra)
-                }
+                // actualizamos el icono principal del recuadro superior
+                ivCategoria.setImageResource(iconos[position])
 
-                actualizarTabla(categoriaElegida)
-                true
+                // consultamos sqlite para cargar los productos de la categoria elegida
+                actualizarTablaDesdeDb(categoriaElegida)
+                listPopupWindow.dismiss()
             }
-            popup.show()
+            listPopupWindow.show()
         }
 
+        // asignamos el evento de clic a todo el contenedor y sus elementos internos
         contenedorSelector.setOnClickListener(abrirMenuCategorias)
         tvCategoria.setOnClickListener(abrirMenuCategorias)
         ivCategoria.setOnClickListener(abrirMenuCategorias)
         ivFlecha.setOnClickListener(abrirMenuCategorias)
     }
 
-    private fun actualizarTabla(categoria: String) {
+    // metodo para consultar sqlite y dibujar las filas dinamicamente en la tabla
+    private fun actualizarTablaDesdeDb(categoria: String) {
+        // limpiamos las filas anteriores de la tabla (dejando intactos los encabezados)
         if (tablaInventario.childCount > 1) {
             tablaInventario.removeViews(1, tablaInventario.childCount - 1)
         }
 
-        val filtrados = listaProductosPrueba.filter { it.categoria == categoria }
+        // obtenemos la lista directamente desde la base de datos local
+        val listaProductos = dbHelper.obtenerProductosPorCategoria(categoria)
 
-        for (producto in filtrados) {
+        // recorremos cada producto para agregarlo como fila en la interfaz
+        for (producto in listaProductos) {
             val fila = TableRow(this)
             fila.addView(crearCelda(producto.nombre, 110))
             fila.addView(crearCelda(producto.precio, 85))
@@ -112,6 +142,7 @@ class InventarioActivity : AppCompatActivity() {
         }
     }
 
+    // metodo auxiliar para dar formato y diseño visual a cada celda de la tabla
     private fun crearCelda(texto: String, anchoDp: Int): TextView {
         val tv = TextView(this)
         tv.layoutParams = TableRow.LayoutParams(dpToPx(anchoDp), dpToPx(48))
@@ -123,6 +154,7 @@ class InventarioActivity : AppCompatActivity() {
         return tv
     }
 
+    // convierte valores en dp a pixeles fisicos de la pantalla del dispositivo
     private fun dpToPx(dp: Int): Int {
         return (dp * resources.displayMetrics.density).toInt()
     }
