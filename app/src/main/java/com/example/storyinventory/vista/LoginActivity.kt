@@ -1,5 +1,6 @@
 package com.example.storyinventory.vista
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -11,34 +12,45 @@ import com.example.storyinventory.modelo.Usuario
 
 class LoginActivity : AppCompatActivity() {
 
-    private lateinit var etUsuario: EditText
-    private lateinit var etContrasena: EditText
-    private lateinit var btnIniciarSesion: Button
     private lateinit var loginController: LoginController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.login)
 
-        // conectar componentes del layout XML (login.xml)
-        etUsuario = findViewById(R.id.etUsuario)
-        etContrasena = findViewById(R.id.etContrasena)
-        btnIniciarSesion = findViewById(R.id.btnIniciarSesion)
-
-        // inicializar el controlador pasándole la vista actual como contexto
+        // Inicializar controlador pasándole el contexto de la actividad
         loginController = LoginController(this)
 
-        // evento del boton Iniciar Sesion
+        val etUsuario = findViewById<EditText>(R.id.etUsuario)
+        val etContrasena = findViewById<EditText>(R.id.etContrasena)
+        val btnIniciarSesion = findViewById<Button>(R.id.btnIniciarSesion)
+
         btnIniciarSesion.setOnClickListener {
-            val userTexto = etUsuario.text.toString()
-            val passTexto = etContrasena.text.toString()
+            val userTexto = etUsuario.text.toString().trim()
+            val passTexto = etContrasena.text.toString().trim()
+
+            if (userTexto.isEmpty() || passTexto.isEmpty()) {
+                Toast.makeText(this, "Por favor llena todos los campos", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
             val usuarioInput = Usuario(nombreUsuario = userTexto, contrasena = passTexto)
 
-            if (loginController.autenticar(usuarioInput)) {
-                Toast.makeText(this, "¡Bienvenido a StoryInventory!", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+            try {
+                if (loginController.autenticar(usuarioInput)) {
+                    Toast.makeText(this, "¡Bienvenido a StoryInventory!", Toast.LENGTH_SHORT).show()
+
+
+                    // Redirección directa a InventarioActivity
+
+                    val intent = Intent(this, InventarioActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(this, "Error de autenticación: ${e.message}", Toast.LENGTH_LONG).show()
             }
         }
     }

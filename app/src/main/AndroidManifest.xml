@@ -26,6 +26,22 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".vista.InicioActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
+        <activity
+            android:name=".vista.InventarioActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
+        <!-- pantalla para agregar un nuevo producto al inventario -->
+        <activity
+            android:name=".vista.AgregarProductoActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
         <!-- mantenemos MainActivity registrada por si se usa mas adelante -->
         <activity
             android:name=".MainActivity"
