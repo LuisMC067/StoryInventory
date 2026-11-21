@@ -47,6 +47,12 @@ class InventarioActivity : AppCompatActivity() {
             finish()
         }
 
+        // boton verde agregar para abrir el formulario de nuevo producto
+        val btnAgregar = findViewById<LinearLayout>(R.id.btnGuardarInventario)
+        btnAgregar.setOnClickListener {
+            startActivity(Intent(this, AgregarProductoActivity::class.java))
+        }
+
         // configuramos el menu desplegable con icono de tamano controlado y texto alineado
         val abrirMenuCategorias = View.OnClickListener {
             val items = arrayOf("Camisas", "Pantalones", "Tenis", "Gorras")
@@ -131,7 +137,10 @@ class InventarioActivity : AppCompatActivity() {
 
         // recorremos cada producto para agregarlo como fila en la interfaz
         for (producto in listaProductos) {
-            val fila = TableRow(this)
+            // desactivamos la alineacion por linea base para evitar saltos verticales entre celdas
+            val fila = TableRow(this).apply {
+                isBaselineAligned = false
+            }
             fila.addView(crearCelda(producto.nombre, 110))
             fila.addView(crearCelda(producto.precio, 85))
             fila.addView(crearCelda(producto.stock, 75))
@@ -142,16 +151,30 @@ class InventarioActivity : AppCompatActivity() {
         }
     }
 
-    // metodo auxiliar para dar formato y diseño visual a cada celda de la tabla
+    // metodo auxiliar para dar formato y diseno visual a cada celda de la tabla
     private fun crearCelda(texto: String, anchoDp: Int): TextView {
         val tv = TextView(this)
-        tv.layoutParams = TableRow.LayoutParams(dpToPx(anchoDp), dpToPx(48))
+        // usamos match_parent en el alto para que todas las celdas de la fila crezcan parejas
+        tv.layoutParams = TableRow.LayoutParams(dpToPx(anchoDp), TableRow.LayoutParams.MATCH_PARENT)
+        // altura minima de 48dp cuando el texto es corto
+        tv.minHeight = dpToPx(48)
         tv.text = texto
         tv.setTextColor(Color.parseColor("#0F172A"))
         tv.gravity = Gravity.CENTER
-        tv.setPadding(dpToPx(6), 0, dpToPx(6), 0)
+        // espacio interno arriba y abajo para que el texto largo no toque los bordes
+        tv.setPadding(dpToPx(6), dpToPx(8), dpToPx(6), dpToPx(8))
         tv.setBackgroundResource(R.drawable.bg_celda_tabla)
         return tv
+    }
+
+
+    // se ejecuta al volver a esta pantalla para refrescar la tabla con los nuevos registros
+    override fun onResume() {
+        super.onResume()
+        val categoriaActual = tvCategoria.text.toString()
+        if (categoriaActual.isNotEmpty()) {
+            actualizarTablaDesdeDb(categoriaActual)
+        }
     }
 
     // convierte valores en dp a pixeles fisicos de la pantalla del dispositivo

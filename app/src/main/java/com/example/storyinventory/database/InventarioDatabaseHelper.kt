@@ -95,4 +95,48 @@ class InventarioDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DAT
         db.close()
         return lista
     }
+
+    // metodo para insertar un nuevo producto en la tabla de sqlite desde la interfaz
+    fun insertarProducto(producto: Producto): Long {
+        val db = this.writableDatabase
+        val values = ContentValues().apply {
+            put(COLUMN_CATEGORIA, producto.categoria)
+            put(COLUMN_NOMBRE, producto.nombre)
+            put(COLUMN_PRECIO, producto.precio)
+            put(COLUMN_STOCK, producto.stock)
+            put(COLUMN_COLOR, producto.color)
+            put(COLUMN_TALLA, producto.talla)
+            put(COLUMN_DESCRIPCION, producto.descripcion)
+        }
+
+        // insertamos el registro y cerramos la conexion
+        val resultado = db.insert(TABLE_PRODUCTOS, null, values)
+        db.close()
+        return resultado
+    }
+
+    // metodo para actualizar los datos de un producto existente por su id en sqlite
+    fun actualizarProducto(producto: Producto): Int {
+        val db = this.writableDatabase
+        val values = ContentValues().apply {
+            put(COLUMN_CATEGORIA, producto.categoria)
+            put(COLUMN_NOMBRE, producto.nombre)
+            put(COLUMN_PRECIO, producto.precio)
+            put(COLUMN_STOCK, producto.stock)
+            put(COLUMN_COLOR, producto.color)
+            put(COLUMN_TALLA, producto.talla)
+            put(COLUMN_DESCRIPCION, producto.descripcion)
+        }
+
+        // actualizamos el registro donde coincida el id del producto
+        val filasAfectadas = db.update(
+            TABLE_PRODUCTOS,
+            values,
+            "$COLUMN_ID = ?",
+            arrayOf(producto.id.toString())
+        )
+        db.close()
+        return filasAfectadas
+    }
+
 }
