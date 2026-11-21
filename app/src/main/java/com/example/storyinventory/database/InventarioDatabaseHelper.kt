@@ -139,4 +139,16 @@ class InventarioDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DAT
         return filasAfectadas
     }
 
+    // elimina un producto de sqlite usando su id y devuelve cuantas filas se borraron
+    fun eliminarProducto(idProducto: Int): Int {
+        val db = this.writableDatabase
+        val filasEliminadas = db.delete(
+            TABLE_PRODUCTOS,
+            "$COLUMN_ID = ?",
+            arrayOf(idProducto.toString())
+        )
+        db.close()
+        return filasEliminadas
+    }
+
 }
