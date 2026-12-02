@@ -47,6 +47,12 @@
             android:name=".MainActivity"
             android:exported="false" />
 
+        <!-- pantalla para agregar un usuario nuevo -->
+        <activity
+            android:name=".vista.AgregarUsuarioActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
         <!-- pantalla para editar un producto existente del inventario -->
         <activity
             android:name=".vista.EditarProductoActivity"

@@ -39,6 +39,9 @@ class InventarioActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.inventario)
 
+        // botón flotante de menú abajo a la derecha
+        MenuFlotante.configurar(this)
+
         // inicializamos el helper de la base de datos
         dbHelper = InventarioDatabaseHelper(this)
 

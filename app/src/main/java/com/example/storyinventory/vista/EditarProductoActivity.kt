@@ -29,6 +29,9 @@ class EditarProductoActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.editar_producto)
 
+        // botón flotante de menú abajo a la derecha
+        MenuFlotante.configurar(this)
+
         dbHelper = InventarioDatabaseHelper(this)
 
         // recuperamos los datos enviados desde InventarioActivity

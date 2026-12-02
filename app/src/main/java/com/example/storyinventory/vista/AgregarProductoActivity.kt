@@ -29,6 +29,9 @@ class AgregarProductoActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.agregar_producto)
 
+        // botón flotante de menú abajo a la derecha
+        MenuFlotante.configurar(this)
+
         // inicializamos la conexion con la base de datos sqlite
         dbHelper = InventarioDatabaseHelper(this)
 
