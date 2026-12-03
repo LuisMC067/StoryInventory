@@ -1,3 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- todos los textos que se ven en la app, asi se cambian en un solo lugar -->
 <resources>
     <string name="app_name">StoryInventory</string>
+
+    <!-- textos generales -->
+    <string name="inicio">Inicio</string>
+    <string name="abrir_menu">Abrir menú</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="agregar">Agregar</string>
+    <string name="editar">Editar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="error_campos_vacios">Por favor llena todos los campos</string>
+
+    <!-- menu flotante -->
+    <string name="menu_titulo">Menú</string>
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_inventario">Inventario</string>
+    <string name="menu_agregar_producto">Agregar producto</string>
+    <string name="menu_agregar_usuario">Agregar usuario</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- login -->
+    <string name="login_logo">Logo de StoryInventory</string>
+    <string name="hint_usuario">Usuario</string>
+    <string name="hint_contrasena">Contraseña</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="login_bienvenida">¡Bienvenido, %1$s!</string>
+    <string name="login_incorrecto">Usuario o contraseña incorrectos</string>
+
+    <!-- inicio -->
+    <string name="inicio_saludo">Hola, %1$s</string>
+    <string name="inicio_valor_titulo">Valor total del inventario</string>
+    <string name="inicio_categorias_titulo">Categorías</string>
+    <string name="inicio_stock_titulo">Stock</string>
+    <string name="inicio_stock_ok">Todo con buen stock</string>
+    <plurals name="inicio_productos">
+        <item quantity="one">%1$d producto</item>
+        <item quantity="other">%1$d productos</item>
+    </plurals>
+    <plurals name="inicio_stock_bajo">
+        <item quantity="one">%1$d producto con poco stock</item>
+        <item quantity="other">%1$d productos con poco stock</item>
+    </plurals>
+
+    <!-- inventario -->
+    <string name="inventario_titulo">Inventario</string>
+    <string name="inventario_todas">Todas las categorías</string>
+    <string name="inventario_icono_categoria">Icono de la categoría</string>
+    <string name="inventario_desplegar">Mostrar categorías</string>
+    <string name="hint_buscar">Buscar por nombre</string>
+    <string name="inventario_vacio">No hay productos que mostrar</string>
+    <string name="inventario_elige_editar">Selecciona una fila de la tabla para editar</string>
+    <string name="inventario_elige_eliminar">Selecciona una fila de la tabla para eliminar</string>
+    <string name="col_nombre">Nombre</string>
+    <string name="col_precio">Precio</string>
+    <string name="col_stock">Stock</string>
+    <string name="col_color">Color</string>
+    <string name="col_talla">Talla</string>
+    <string name="col_descripcion">Descripción</string>
+    <string name="eliminar_titulo">Eliminar producto</string>
+    <string name="eliminar_mensaje">¿Estás seguro de eliminar \"%1$s\"?</string>
+    <string name="eliminado_ok">Producto eliminado correctamente</string>
+    <string name="eliminado_error">No se pudo eliminar el producto</string>
+
+    <!-- formulario de producto -->
+    <string name="form_agregar_titulo">Agregar producto</string>
+    <string name="form_editar_titulo">Editar producto</string>
+    <string name="label_categoria">Tipo de producto</string>
+    <string name="label_nombre">Nombre</string>
+    <string name="label_precio">Precio ($)</string>
+    <string name="label_stock">Stock</string>
+    <string name="label_color">Color</string>
+    <string name="label_talla">Talla</string>
+    <string name="label_descripcion">Descripción (opcional)</string>
+    <string name="hint_nombre">Ej. Polo básica</string>
+    <string name="hint_precio">0.00</string>
+    <string name="hint_stock">0</string>
+    <string name="hint_color">Ej. Negro</string>
+    <string name="hint_descripcion">Detalles del producto</string>
+    <string name="sin_descripcion">Sin descripción</string>
+    <string name="producto_agregado">Producto agregado correctamente</string>
+    <string name="producto_actualizado">Producto actualizado correctamente</string>
+    <string name="producto_error_guardar">No se pudo guardar el producto</string>
+    <string name="producto_no_encontrado">No se encontró el producto</string>
+
+    <!-- errores de validacion de producto -->
+    <string name="error_nombre_vacio">Escribe el nombre del producto</string>
+    <string name="error_precio_invalido">Escribe un precio mayor a 0</string>
+    <string name="error_stock_invalido">Escribe una cantidad entera de 0 o más</string>
+    <string name="error_color_vacio">Escribe el color</string>
+    <string name="error_nombre_repetido">Ya existe un producto con ese nombre en esta categoría</string>
+
+    <!-- agregar usuario -->
+    <string name="usuario_titulo">Agregar usuario</string>
+    <string name="usuario_imagen">Imagen de usuario nuevo</string>
+    <string name="label_nombre_usuario">Nombre de usuario</string>
+    <string name="label_contrasena">Contraseña</string>
+    <string name="label_confirmar">Confirmar contraseña</string>
+    <string name="usuario_creado">Usuario %1$s creado correctamente</string>
+    <string name="usuario_error">No se pudo guardar el usuario</string>
+    <string name="error_usuario_corto">El usuario debe tener al menos 3 caracteres</string>
+    <string name="error_usuario_espacios">El usuario no puede tener espacios</string>
+    <string name="error_contrasena_corta">La contraseña debe tener al menos 4 caracteres</string>
+    <string name="error_contrasenas_distintas">Las contraseñas no coinciden</string>
+    <string name="error_usuario_existe">Ese nombre de usuario ya existe</string>
 </resources>

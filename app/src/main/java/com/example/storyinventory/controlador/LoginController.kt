@@ -1,40 +1,44 @@
 package com.example.storyinventory.controlador
 
-import android.content.ContentValues
 import android.content.Context
-import com.example.storyinventory.database.ConexionSQLite
+import androidx.annotation.StringRes
+import androidx.core.content.edit
+import com.example.storyinventory.R
 import com.example.storyinventory.modelo.Usuario
+import com.example.storyinventory.modelo.BD.UsuarioDao
 
+// maneja el inicio de sesion, el registro de usuarios y la sesion guardada
 class LoginController(context: Context) {
 
-    // creamos la conexion a la base de datos sqlite
-    private val conexion = ConexionSQLite(context)
+    private val dao = UsuarioDao(context)
 
-    // registrar un nuevo usuario en la base de datos
-    fun registrarUsuario(usuario: Usuario): Boolean {
-        val db = conexion.writableDatabase
+    // aqui se recuerda quien inicio sesion para no pedir login cada vez que se abre la app
+    private val preferencias = context.getSharedPreferences("sesion", Context.MODE_PRIVATE)
 
-        val registro = ContentValues().apply {
-            put("nombre_usuario", usuario.nombreUsuario)
-            put("contrasena", usuario.contrasena)
+    // revisa usuario y contrasena, si son correctos guarda la sesion
+    fun iniciarSesion(usuario: Usuario): Boolean {
+        val correcto = dao.autenticar(usuario)
+        if (correcto) {
+            preferencias.edit { putString("usuario", usuario.nombreUsuario) }
         }
-
-        val resultado = db.insert("usuarios", null, registro)
-        db.close()
-        return resultado != -1L
+        return correcto
     }
 
-    // autenticar consultando la tabla usuarios en sqlite
-    fun autenticar(usuario: Usuario): Boolean {
-        val db = conexion.readableDatabase
-        val fila = db.rawQuery(
-            "SELECT nombre_usuario FROM usuarios WHERE nombre_usuario = ? AND contrasena = ?",
-            arrayOf(usuario.nombreUsuario, usuario.contrasena)
-        )
+    // registra un usuario nuevo
+    // regresa null si se guardo, o el id del mensaje de error
+    @StringRes
+    fun registrarUsuario(usuario: Usuario): Int? {
+        if (dao.existe(usuario.nombreUsuario)) return R.string.error_usuario_existe
+        return if (dao.registrar(usuario)) null else R.string.usuario_error
+    }
 
-        val existe = fila.moveToFirst()
-        fila.close()
-        db.close()
-        return existe
+    // nombre del usuario con sesion abierta, o null si nadie ha iniciado sesion
+    fun usuarioActual(): String? = preferencias.getString("usuario", null)
+
+    fun haySesion(): Boolean = usuarioActual() != null
+
+    // borra la sesion guardada
+    fun cerrarSesion() {
+        preferencias.edit { remove("usuario") }
     }
 }

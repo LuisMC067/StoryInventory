@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Menú que aparece desde abajo al tocar el botón flotante.
-     Las opciones se agregan desde vista/MenuFlotante.kt -->
+<!-- menu que sale desde abajo al tocar el boton flotante
+     las opciones se agregan desde vista/MenuFlotante.kt usando item_menu.xml -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -22,8 +22,8 @@
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
         android:paddingBottom="8dp"
-        android:text="Menú"
-        android:textColor="#001233"
+        android:text="@string/menu_titulo"
+        android:textColor="@color/azul_marca"
         android:textSize="18sp"
         android:textStyle="bold" />
 
