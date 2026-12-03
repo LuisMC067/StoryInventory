@@ -1,10 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- colores de toda la app, si se cambia uno aqui cambia en todas las pantallas -->
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- textos -->
+    <color name="texto_principal">#0F172A</color>
+    <color name="texto_secundario">#64748B</color>
+    <color name="texto_etiqueta">#334155</color>
+    <color name="azul_marca">#1D3557</color>
+
+    <!-- fondos y bordes -->
+    <color name="blanco">#FFFFFF</color>
+    <color name="fondo">#F8F9FA</color>
+    <color name="fondo_seleccion">#EEF2F8</color>
+    <color name="fondo_encabezado_tabla">#F1F5F9</color>
+    <color name="borde">#CBD5E1</color>
+    <color name="borde_enfocado">#1D4ED8</color>
+    <color name="divisor">#E2E8F0</color>
+
+    <!-- botones y avisos -->
+    <color name="azul_boton">#1D4ED8</color>
+    <color name="verde">#16A34A</color>
+    <color name="verde_boton">#4ADE80</color>
+    <color name="amarillo">#FACC15</color>
+    <color name="amarillo_oscuro">#CA8A04</color>
+    <color name="rojo">#DC2626</color>
+    <color name="rojo_boton">#F87171</color>
 </resources>

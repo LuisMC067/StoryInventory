@@ -1,24 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="StoryInventory"
+        android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.StoryInventory">
 
-        <!-- declaracion de LoginActivity como la pantalla principal de inicio -->
-        <!-- declaracion de LoginActivity como la pantalla principal de inicio -->
+        <!-- login: primera pantalla al abrir la app -->
         <activity
             android:name=".vista.LoginActivity"
             android:exported="true"
-            android:label="StoryInventory"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -26,38 +22,29 @@
             </intent-filter>
         </activity>
 
+        <!-- inicio: resumen del inventario -->
         <activity
             android:name=".vista.InicioActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+            android:exported="false" />
 
+        <!-- inventario: tabla de productos -->
         <activity
             android:name=".vista.InventarioActivity"
             android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
 
-        <!-- pantalla para agregar un nuevo producto al inventario -->
+        <!-- formulario para agregar o editar un producto -->
         <activity
-            android:name=".vista.AgregarProductoActivity"
+            android:name=".vista.FormularioProductoActivity"
             android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+            android:windowSoftInputMode="adjustResize" />
 
-        <!-- mantenemos MainActivity registrada por si se usa mas adelante -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
-
-        <!-- pantalla para agregar un usuario nuevo -->
+        <!-- formulario para agregar un usuario -->
         <activity
             android:name=".vista.AgregarUsuarioActivity"
             android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-
-        <!-- pantalla para editar un producto existente del inventario -->
-        <activity
-            android:name=".vista.EditarProductoActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+            android:windowSoftInputMode="adjustResize" />
 
     </application>
 

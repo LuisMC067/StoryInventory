@@ -1,5 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="Theme.StoryInventory" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- tema de toda la app (sin barra de titulo porque cada pantalla tiene su encabezado) -->
+    <style name="Theme.StoryInventory" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/azul_marca</item>
+        <item name="colorPrimaryDark">@color/azul_marca</item>
+        <item name="colorAccent">@color/azul_boton</item>
+        <item name="android:windowBackground">@color/blanco</item>
+        <!-- iconos oscuros en la barra de estado y de navegacion porque el fondo es claro -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+    </style>
+
+    <!-- ===== estilos reutilizables ===== -->
+
+    <!-- texto en negritas que va arriba de cada caja de texto -->
+    <style name="Etiqueta">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/espacio_etiqueta</item>
+        <item name="android:textColor">@color/texto_etiqueta</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- caja de texto: todas con el mismo alto, borde y espacio interno -->
+    <style name="CajaTexto">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/alto_caja</item>
+        <item name="android:background">@drawable/bg_caja</item>
+        <item name="android:paddingStart">@dimen/padding_caja</item>
+        <item name="android:paddingEnd">@dimen/padding_caja</item>
+        <item name="android:textColor">@color/texto_principal</item>
+        <item name="android:textColorHint">@color/texto_secundario</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- selector desplegable con el mismo aspecto que las cajas de texto -->
+    <style name="Selector">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/alto_caja</item>
+        <item name="android:background">@drawable/bg_selector</item>
+        <item name="android:paddingStart">@dimen/padding_caja</item>
+        <item name="android:paddingEnd">40dp</item>
+        <item name="android:popupBackground">@drawable/bg_caja</item>
+    </style>
+
+    <!-- titulo verde o amarillo en el centro de cada formulario -->
+    <style name="TituloPantalla">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/verde</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- boton de color con icono arriba y texto abajo -->
+    <style name="BotonAccion">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/alto_boton</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="IconoBoton">
+        <item name="android:layout_width">@dimen/icono_chico</item>
+        <item name="android:layout_height">@dimen/icono_chico</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/texto_principal</item>
+    </style>
+
+    <style name="TextoBoton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/texto_principal</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>
