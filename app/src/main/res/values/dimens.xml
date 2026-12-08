@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- medidas que se repiten en varias pantallas para que todo quede alineado igual -->
+<resources>
+    <!-- margenes -->
+    <dimen name="margen_pantalla">20dp</dimen>
+    <dimen name="espacio_campos">16dp</dimen>
+    <dimen name="espacio_etiqueta">6dp</dimen>
+    <dimen name="espacio_columnas">12dp</dimen>
+
+    <!-- cajas de texto y selectores -->
+    <dimen name="alto_caja">50dp</dimen>
+    <dimen name="padding_caja">12dp</dimen>
+
+    <!-- iconos -->
+    <dimen name="icono_chico">24dp</dimen>
+    <dimen name="icono_encabezado">28dp</dimen>
+    <dimen name="icono_tarjeta">56dp</dimen>
+
+    <!-- botones -->
+    <dimen name="alto_boton">56dp</dimen>
+    <dimen name="alto_boton_formulario">64dp</dimen>
+    <dimen name="boton_flotante">56dp</dimen>
+    <dimen name="espacio_boton_flotante">96dp</dimen>
+</resources>

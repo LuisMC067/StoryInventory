@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- boton redondo de menu que va abajo a la derecha en todas las pantallas -->
+<ImageButton xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/btnMenuFlotante"
+    android:layout_width="@dimen/boton_flotante"
+    android:layout_height="@dimen/boton_flotante"
+    android:background="@drawable/bg_boton_flotante"
+    android:contentDescription="@string/abrir_menu"
+    android:elevation="6dp"
+    android:padding="16dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/ic_menu"
+    app:tint="@color/blanco" />

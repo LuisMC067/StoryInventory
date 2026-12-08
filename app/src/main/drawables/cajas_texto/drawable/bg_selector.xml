@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fondo de los selectores: igual que una caja de texto pero con flechita a la derecha -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_caja" />
+    <item
+        android:width="18dp"
+        android:height="18dp"
+        android:drawable="@drawable/ic_flecha_abajo"
+        android:end="14dp"
+        android:gravity="end|center_vertical" />
+</layer-list>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- botones guardar y cancelar que usan los formularios -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <!-- boton verde guardar -->
+    <LinearLayout
+        android:id="@+id/btnGuardar"
+        style="@style/BotonAccion"
+        android:layout_height="@dimen/alto_boton_formulario"
+        android:layout_marginEnd="@dimen/espacio_columnas"
+        android:background="@drawable/bg_btn_guardar">
+
+        <ImageView
+            style="@style/IconoBoton"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_guardar" />
+
+        <TextView
+            style="@style/TextoBoton"
+            android:text="@string/guardar"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- boton rojo cancelar -->
+    <LinearLayout
+        android:id="@+id/btnCancelar"
+        style="@style/BotonAccion"
+        android:layout_height="@dimen/alto_boton_formulario"
+        android:background="@drawable/bg_btn_eliminar">
+
+        <ImageView
+            style="@style/IconoBoton"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_cancelar" />
+
+        <TextView
+            style="@style/TextoBoton"
+            android:text="@string/cancelar"
+            android:textSize="14sp" />
+    </LinearLayout>
+</LinearLayout>
